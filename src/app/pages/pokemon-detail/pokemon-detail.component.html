@@ -1,0 +1,58 @@
+<img src="assets/images/pokedexDetails.png" alt="pokedex" class="pokedex details">
+
+<div *ngIf="pokemon">
+  <h1 class="pokemon__data details">
+    <span class="pokemon__number details">#{{pokemon.id}}</span> -
+    <span class="pokemon__name details">{{pokemon.name}}</span>
+  </h1>
+  <img [src]="pokemonImage" alt="{{ pokemon.name }}" class="pokemon__image details">
+
+  <div class="pokemon__info">
+    
+      <h2>Types</h2>
+      <p>
+        <span *ngFor="let item of pokemon.types" class="type-badge">{{ item.type.name }}</span>
+      </p>
+
+      <h2>Height & Weight</h2>
+      <p>{{ pokemon.height / 10 }} m / {{ pokemon.weight / 10 }} kg</p>
+  
+      <h2>Base Stats</h2>
+      <ul>
+        <li *ngFor="let item of pokemon.stats">
+          <span class="stat-name">{{ item.stat.name }}:</span> 
+          <span class="stat-value">{{ item.base_stat }}</span>
+        </li>
+      </ul>
+
+      <h2>Abilities & Moves</h2>
+      
+      <h3>Abilities</h3>
+      <ul>
+        <li *ngFor="let item of pokemon.abilities">
+          {{ item.ability.name }}
+          <span *ngIf="item.is_hidden" class="hidden-ability">(hidden)</span>
+        </li>
+      </ul>
+
+      <h3>Starting Moves</h3>
+      <ul>
+        <li *ngFor="let move of startingMoves">{{ move.name }}</li>
+      </ul>
+
+      <h3>Moves by Level-Up</h3>
+      <ul>
+        <li *ngFor="let move of levelUpMoves">
+          Lv. {{ move.level }}: {{ move.name }}
+        </li>
+      </ul>
+    </div>
+  </div>
+
+<div *ngIf="!pokemon" class="loading-message">
+  <p>Loading Pokémon details...</p>
+</div>
+
+<div class="buttons">
+  <button (click)="ReturnToPokedex()" class="button btn-return">Return</button>
+</div>

@@ -1,14 +1,24 @@
 <img src="assets/images/pokedex.png" alt="pokedex" class="pokedex">
-<img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/6.gif"
+<button 
+    class="favorite__button" 
+    (click)="toggleFavorite()"
+    [class.is-favorite]="isFavorite"
+    *ngIf="pokemonData">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+  </button>
+<img *ngIf="pokemonImage" [src]="pokemonImage"
     alt="pokemon" class="pokemon__image">
 <h1 class="pokemon__data">
-    <span class="pokemon__number">6</span> -
-    <span class="pokemon__name">charizard</span>
+    <span class="pokemon__number">{{pokemonNumber}}</span> -
+    <span class="pokemon__name">{{pokemonName}}</span>
 </h1>
-<form class="form">
-        <input type="search" class="input__search" placeholder="Name or Number" required>
+
+<form class="form" (ngSubmit)="onSearch(searchInput.value)" #searchForm="ngForm">
+        <input type="search" class="input__search" placeholder="Name or Number" required #searchInput>
 </form>
 <div class="buttons">
-    <button class="button btn-prev">Prev &lt;</button>
-    <button class="button btn-next">Next &gt;</button>
+    <button (click)="previousPokemon()" class="button btn-prev">Prev &lt;</button>
+    <button (click)="detailsPokemon()" class="button btn-detail">More Details!</button>
+    <button (click)="favoritesPokemon()" class="button btn-favorites">Favorites</button>
+    <button (click)="nextPokemon()" class="button btn-next">Next &gt;</button>
 </div>

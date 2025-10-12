@@ -1,0 +1,77 @@
+.favorites__container {
+  padding: 2rem;
+  max-width: 900px;
+  margin: auto;
+  
+  h1 {
+    color: #3a444d;
+    margin-bottom: 2rem;
+  }
+}
+
+.loading, .no__favorites {
+  font-size: 1.2rem;
+  color: #555;
+}
+
+.favorites__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1.5rem;
+}
+
+
+
+.favorite__card {
+  position: relative; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 10px;
+  padding: 1rem;
+  padding-top: 2rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+  
+  &:hover {
+    transform: translateY(-5px);
+  }
+
+  img {
+    width: 96px;
+    height: 96px;
+  }
+  
+  p {
+    margin-top: 0.5rem;
+    color: #3a444d;
+    font-weight: 600;
+    text-transform: capitalize;
+  }
+}
+
+.favorite__button.remove {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+
+  svg {
+    width: 100%;
+    height: 100%;
+    fill: #FFCC00;
+    stroke: #B3A125;
+    stroke-width: 1;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover svg {
+    transform: scale(1.2);
+  }
+}
