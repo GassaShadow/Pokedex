@@ -14,7 +14,8 @@
 
 .pokemon__data.details {
     right: 61%;
-    font-style: clamp(8px, 5vw, 10px);
+    font-style: clamp(8px, 5vw, 8px);
+    font-size: clamp(8px, 3vw, 2rem);
 }
 
 .pokemon__info {
