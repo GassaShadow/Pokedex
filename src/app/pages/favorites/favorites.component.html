@@ -1,0 +1,26 @@
+<div class="favorites__container">
+  <h1>My Favorite Pokémon</h1>
+  
+  <div *ngIf="isLoading" class="loading">
+    <p>Loading your favorites...</p>
+  </div>
+
+  <div *ngIf="!isLoading && favoritePokemons.length === 0" class="no__favorites">
+    <p>You haven't favorited any Pokémon yet!</p>
+  </div>
+
+  <div *ngIf="!isLoading && favoritePokemons.length > 0" class="favorites__grid">
+    <div *ngFor="let pokemon of favoritePokemons" class="favorite__card">
+      
+      <button class="favorite__button remove" (click)="removeFavorite(pokemon.id)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+      </button>
+
+      <img [src]="pokemon.sprites.front_default" alt="{{ pokemon.name }}">
+      <p>#{{ pokemon.id }} - {{ pokemon.name }}</p>
+
+      <button class="button details-btn" (click)="viewDetails(pokemon.id)">Details</button>
+    </div>
+  </div>
+</div>
+<a routerLink="/" class="button btn-back">Back to Pokédex</a>
