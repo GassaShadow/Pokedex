@@ -1,4 +1,11 @@
 <img src="assets/images/pokedex.png" alt="pokedex" class="pokedex">
+<button 
+    class="favorite__button" 
+    (click)="toggleFavorite()"
+    [class.is-favorite]="isFavorite"
+    *ngIf="pokemonData">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+  </button>
 <img *ngIf="pokemonImage" [src]="pokemonImage"
     alt="pokemon" class="pokemon__image">
 <h1 class="pokemon__data">
@@ -11,5 +18,7 @@
 </form>
 <div class="buttons">
     <button (click)="previousPokemon()" class="button btn-prev">Prev &lt;</button>
+    <button (click)="detailsPokemon()" class="button btn-detail">More Details!</button>
+    <button (click)="favoritesPokemon()" class="button btn-favorites">Favorites</button>
     <button (click)="nextPokemon()" class="button btn-next">Next &gt;</button>
 </div>

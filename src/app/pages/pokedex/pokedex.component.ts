@@ -1,6 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 
 import { PokemonService } from '../../services/pokemon.service';
+import { Router } from '@angular/router';
+import { FavoritesService } from '../../services/favorites.service';
+import { PokedexStateService } from 'src/app/services/pokedex-state.service';
 
 @Component({
   selector: 'app-pokedex',
@@ -14,11 +17,18 @@ export class PokedexComponent implements OnInit {
   pokemonImage: string = '';
   currentPokemonId: number = 1;
   pokemonData: any; 
+  isFavorite: boolean = false;
   errorMessage: string = '';
 
-  constructor(private pokemonService: PokemonService) {}
+  constructor(
+    private pokemonService: PokemonService, 
+    private router: Router,
+    private favoritesService: FavoritesService,
+    private pokedexStateService: PokedexStateService
+  ) {}
 
   ngOnInit(): void {
+    this.currentPokemonId = this.pokedexStateService.getLastViewedId();
     this.renderPokemon(this.currentPokemonId);
   }
 
@@ -36,6 +46,7 @@ export class PokedexComponent implements OnInit {
         this.pokemonName = data.name;
         this.pokemonNumber = data.id;
         this.currentPokemonId = data.id;
+        this.pokedexStateService.setLastViewedId(this.currentPokemonId);
         this.pokemonData = data;
         
 
@@ -44,12 +55,15 @@ export class PokedexComponent implements OnInit {
           sprites.versions?.['generation-v']?.['black-white']?.animated?.front_default ||
           sprites.other?.['official-artwork']?.front_default || 
           sprites.front_default;
+          
+        this.isFavorite = this.favoritesService.isFavorite(this.currentPokemonId);
       },
       error: () => {
         this.pokemonName = 'Not found :c';
         this.pokemonNumber = '';
         this.pokemonImage = '';
         this.pokemonData = null;
+        this.isFavorite = false;
         this.errorMessage = 'Pokémon não encontrado!';
       }
     });
@@ -71,6 +85,21 @@ export class PokedexComponent implements OnInit {
   nextPokemon(): void {
     this.currentPokemonId++;
     this.renderPokemon(this.currentPokemonId);
+  }
+
+  detailsPokemon(): void {
+    if (this.currentPokemonId) {
+      this.router.navigate(['/pokemon', this.currentPokemonId]);
+    }
+  }
+  toggleFavorite(): void {
+    if (this.pokemonData) {
+      this.favoritesService.toggleFavorite(this.currentPokemonId);
+      this.isFavorite = !this.isFavorite;
+    }
+  }
+  favoritesPokemon(): void {
+    this.router.navigate(['/favorites']);
   }
 
 }
