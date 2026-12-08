@@ -122,7 +122,7 @@ O projeto consome dados da **PokeAPI**.
 ## Autor
 
   * **Gabriel Sales Dorea**
-      * GitHub: [DarkShadow8758](https://github.com/DarkShadow8758)
+      * GitHub: [GassaShadow](https://github.com/GassaShadow)
       * LinkedIn: [GabrielSales](https://www.linkedin.com/in/gabriel-sales-dorea-b57725212)
 
 -----
